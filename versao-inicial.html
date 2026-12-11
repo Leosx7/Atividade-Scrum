@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservas da Biblioteca</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">BIBLIOTECA · SALA DE ESTUDO</p>
+      <h1>Reservas da Biblioteca</h1>
+      <p>Consulte ou reserve um horário da Sala 1.</p>
+    </header>
+    <section aria-labelledby="consulta">
+      <h2 id="consulta">Consultar horários</h2>
+      <form id="formulario">
+        <label for="horario">Horário da Sala 1</label>
+        <select id="horario">
+          <option value="09:00">9h</option>
+          <option value="10:00">10h</option>
+          <option value="11:00">11h</option>
+        </select>
+        <p id="disponibilidade" class="status-horario"></p>
+        <div class="acoes"><button type="submit" value="consultar">Consultar</button> <button type="submit" value="reservar">Reservar</button></div>
+      </form>
+      <p id="resultado" role="status"></p>
+    </section>
+    <section aria-labelledby="minhas-reservas">
+      <h2 id="minhas-reservas">Minhas reservas</h2>
+      <p>Perfil de teste: Ana</p>
+      <ul id="lista-reservas"></ul>
+      <p id="situacao-reserva" role="status"></p>
+      <button type="button" class="secundario" id="reiniciar">Reiniciar demonstração</button>
+    </section>
+    <dialog id="cancelamento" aria-labelledby="titulo-cancelamento">
+      <form method="dialog">
+        <h2 id="titulo-cancelamento">Cancelar reserva</h2>
+        <p id="pergunta"></p>
+        <div class="acoes">
+          <button class="secundario" value="voltar" autofocus>Voltar</button>
+          <button value="confirmar">Confirmar</button>
+        </div>
+      </form>
+    </dialog>
+    <section aria-labelledby="impedimento">
+      <h2 id="impedimento">Ambiente de testes</h2>
+      <p id="acesso" role="status">Acesso bloqueado. A conta de teste aguarda liberação pelo suporte.</p>
+      <p>Enquanto aguarda, confira o roteiro: cancelar a reserva da Sala 1 às 10h, consultar o horário e verificar se ficou livre.</p>
+      <button type="button" id="suporte">Simular liberação pelo suporte</button>
+    </section>
+    <section aria-labelledby="prioridades">
+      <h2 id="prioridades">Prioridades do produto</h2>
+      <label for="cenario">Cenário avaliado</label>
+      <select id="cenario">
+        <option value="inicial">Cinco estudantes esqueceram a reserva</option>
+        <option value="revisado">Oito reservas ficaram sem uso</option>
+      </select>
+      <div id="backlog" aria-live="polite"></div>
+    </section>
+  </main>
+</body>
+</html>
