@@ -1,65 +1,240 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Reservas da Biblioteca</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
-</head>
-<body>
-  <main>
-    <header>
-      <p class="eyebrow">BIBLIOTECA · SALA DE ESTUDO</p>
-      <h1>Reservas da Biblioteca</h1>
-      <p>Consulte ou reserve um horário da Sala 1.</p>
-    </header>
-    <section aria-labelledby="consulta">
-      <h2 id="consulta">Consultar horários</h2>
-      <form id="formulario">
-        <label for="horario">Horário da Sala 1</label>
-        <select id="horario">
-          <option value="09:00">9h</option>
-          <option value="10:00">10h</option>
-          <option value="11:00">11h</option>
-        </select>
-        <p id="disponibilidade" class="status-horario"></p>
-        <div class="acoes"><button type="submit" value="consultar">Consultar</button> <button type="submit" value="reservar">Reservar</button></div>
-      </form>
-      <p id="resultado" role="status"></p>
-    </section>
-    <section aria-labelledby="minhas-reservas">
-      <h2 id="minhas-reservas">Minhas reservas</h2>
-      <p>Perfil de teste: Ana</p>
-      <ul id="lista-reservas"></ul>
-      <p id="situacao-reserva" role="status"></p>
-      <button type="button" class="secundario" id="reiniciar">Reiniciar demonstração</button>
-    </section>
-    <dialog id="cancelamento" aria-labelledby="titulo-cancelamento">
-      <form method="dialog">
-        <h2 id="titulo-cancelamento">Cancelar reserva</h2>
-        <p id="pergunta"></p>
-        <div class="acoes">
-          <button class="secundario" value="voltar" autofocus>Voltar</button>
-          <button value="confirmar">Confirmar</button>
-        </div>
-      </form>
-    </dialog>
-    <section aria-labelledby="impedimento">
-      <h2 id="impedimento">Ambiente de testes</h2>
-      <p id="acesso" role="status">Acesso bloqueado. A conta de teste aguarda liberação pelo suporte.</p>
-      <p>Enquanto aguarda, confira o roteiro: cancelar a reserva da Sala 1 às 10h, consultar o horário e verificar se ficou livre.</p>
-      <button type="button" id="suporte">Simular liberação pelo suporte</button>
-    </section>
-    <section aria-labelledby="prioridades">
-      <h2 id="prioridades">Prioridades do produto</h2>
-      <label for="cenario">Cenário avaliado</label>
-      <select id="cenario">
-        <option value="inicial">Cinco estudantes esqueceram a reserva</option>
-        <option value="revisado">Oito reservas ficaram sem uso</option>
-      </select>
-      <div id="backlog" aria-live="polite"></div>
-    </section>
-  </main>
-</body>
-</html>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Biblioteca | Apresentação Scrum</title><style>body{margin:0;font:16px system-ui;background:#f4f7f9;color:#183247}header{padding:18px 24px;background:#142c40;color:white}h1{margin:0;font-size:22px}p{margin:8px 0}nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 24px;background:white;border-bottom:1px solid #ccd7df}button{font:inherit;padding:10px 16px;border:1px solid #b7c7d0;background:white;border-radius:8px;cursor:pointer;color:#173448}button[aria-pressed=true]{background:#12665d;color:white;border-color:#12665d}iframe{display:block;width:100%;height:calc(100vh - 155px);min-height:450px;border:0}a{color:inherit} [hidden]{display:none!important}</style></head><body><header><h1>Reservas da Biblioteca • Scrum</h1><p>Leonardo José Alencar de Carvalho · Atividades 01 a 12</p></header><nav aria-label="Versões"><button id="initial" aria-pressed="true">01–05 · Versão inicial</button><button id="latest" aria-pressed="false">06–12 · Versão final</button><a href="https://github.com/Leosx7/Atividade-Scrum/commits/main/" target="_blank" rel="noopener">Histórico no GitHub</a></nav><iframe id="initialFrame" title="Versão inicial" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-BR&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Reservas da Biblioteca&lt;/title&gt;
+  &lt;style&gt;* { box-sizing: border-box; }
+body { margin: 0; background: #f2f5f3; color: #182b25; font: 1rem/1.55 system-ui, sans-serif; }
+main { max-width: 47rem; margin: 0 auto; padding: 2.5rem 1rem; }
+header { background: #173d31; color: white; padding: clamp(1.2rem, 5vw, 2.4rem); border-radius: 1rem; }
+header p { margin: 0; }
+.eyebrow { font-size: .76rem; letter-spacing: .12em; font-weight: 700; }
+h1 { font-size: clamp(1.65rem, 5vw, 2.5rem); line-height: 1.12; margin: .6rem 0; }
+h2 { font-size: 1.25rem; margin: 0 0 .8rem; }
+section { background: white; border: 1px solid #d2dfd8; padding: 1.25rem; margin-top: 1rem; border-radius: .85rem; }
+label { display: block; font-weight: 650; margin-bottom: .3rem; }
+select, button { font: inherit; border-radius: .45rem; min-height: 2.65rem; padding: .35rem .7rem; }
+select { border: 1px solid #82988d; width: 100%; max-width: 24rem; background: white; color: inherit; }
+button { background: #176048; color: white; border: 1px solid #176048; cursor: pointer; }
+button:hover { background: #104c38; }
+button:focus-visible, select:focus-visible { outline: 3px solid #a04b00; outline-offset: 3px; }
+.acoes { display: flex; gap: .65rem; flex-wrap: wrap; margin-top: .85rem; }
+#resultado { min-height: 1.55em; margin: .75rem 0 0; font-weight: 650; }
+.status-horario { margin: .6rem 0 0; }
+#lista-reservas { display: grid; gap: .65rem; list-style: none; padding: 0; }
+#lista-reservas li { display: flex; align-items: center; justify-content: space-between; gap: .65rem; }
+.secundario { color: #173d31; background: white; border-color: #82988d; }
+.secundario:hover { background: #eaf3ee; }
+button:disabled { cursor: default; opacity: .65; }
+dialog { width: min(28rem, 92vw); border: 1px solid #82988d; border-radius: .85rem; padding: 1.25rem; color: inherit; }
+dialog::backdrop { background: #182b2580; }
+&lt;/style&gt;
+  &lt;script defer&gt;window.addEventListener('DOMContentLoaded',()=&gt;{const horario = document.querySelector('#horario');
+const resultado = document.querySelector('#resultado');
+const reservas = new Set(['10:00']);
+const listaReservas = document.querySelector('#lista-reservas');
+const disponibilidade = document.querySelector('#disponibilidade');
+const situacaoReserva = document.querySelector('#situacao-reserva');
+const dialogo = document.querySelector('#cancelamento');
+let horarioSelecionadoParaCancelar;
+
+function mostrarDisponibilidade() {
+  disponibilidade.textContent = reservas.has(horario.value) ? 'Horário ocupado' : 'Horário livre';
+}
+
+function mostrarReservas() {
+  listaReservas.replaceChildren();
+  if (reservas.size === 0) {
+    const item = document.createElement('li');
+    item.textContent = 'Nenhuma reserva ativa.';
+    listaReservas.append(item);
+  }
+
+  for (const hora of [...reservas].sort()) {
+    const item = document.createElement('li');
+    const cancelar = document.createElement('button');
+    cancelar.type = 'button';
+    cancelar.className = 'secundario';
+    cancelar.textContent = 'Cancelar';
+    cancelar.setAttribute('aria-label', 'Cancelar reserva da Sala 1 às ' + hora);
+    cancelar.addEventListener('click', () =&gt; {
+      horarioSelecionadoParaCancelar = hora;
+      dialogo.returnValue = '';
+      document.querySelector('#pergunta').textContent = 'Cancelar a reserva da Sala 1 às ' + hora + '?';
+      dialogo.showModal();
+    });
+    item.append('Sala 1 · ' + hora + ' ', cancelar);
+    listaReservas.append(item);
+  }
+}
+
+function atualizarTelas() {
+  mostrarDisponibilidade();
+  mostrarReservas();
+}
+
+horario.addEventListener('change', () =&gt; {
+  resultado.textContent = '';
+  mostrarDisponibilidade();
+});
+
+document.querySelector('#formulario').addEventListener('submit', (evento) =&gt; {
+  evento.preventDefault();
+  const hora = horario.value;
+
+  if (evento.submitter?.value !== 'reservar') {
+    resultado.textContent = reservas.has(hora) ? 'Ocupado' : 'Livre';
+  } else if (reservas.has(hora)) {
+    resultado.textContent = 'Horário ocupado. Escolha outro horário.';
+  } else {
+    reservas.add(hora);
+    resultado.textContent = 'Reserva confirmada para a Sala 1 às ' + hora + '.';
+    situacaoReserva.textContent = '';
+    atualizarTelas();
+  }
+});
+
+dialogo.addEventListener('close', () =&gt; {
+  const hora = horarioSelecionadoParaCancelar;
+  if (dialogo.returnValue === 'confirmar' &amp;&amp; reservas.delete(hora)) {
+    resultado.textContent = '';
+    situacaoReserva.textContent = 'Reserva da Sala 1 às ' + hora + ' cancelada.';
+    atualizarTelas();
+    document.querySelector('#reiniciar').focus();
+  }
+});
+
+document.querySelector('#reiniciar').addEventListener('click', () =&gt; {
+  reservas.clear();
+  reservas.add('10:00');
+  horario.value = '09:00';
+  resultado.textContent = '';
+  situacaoReserva.textContent = 'Demonstração reiniciada.';
+  atualizarTelas();
+});
+
+atualizarTelas();
+
+const cenario = document.querySelector('#cenario');
+const backlog = document.querySelector('#backlog');
+const prioridades = {
+  inicial: {
+    itens: ['Enviar lembrete', 'Cancelar reserva', 'Personalizar cores'],
+    motivo: 'Cinco estudantes chegaram atrasados. Um lembrete aproveita as notificações que o aplicativo já consegue enviar.'
+  },
+  revisado: {
+    itens: ['Cancelar reserva', 'Enviar lembrete', 'Personalizar cores'],
+    motivo: 'Oito reservas ficaram sem uso. O cancelamento devolve esses horários à lista de vagas.'
+  }
+};
+
+function mostrarPrioridades() {
+  const { itens, motivo } = prioridades[cenario.value];
+  const lista = document.createElement('ol');
+  for (const item of itens) {
+    const linha = document.createElement('li');
+    linha.textContent = item;
+    lista.append(linha);
+  }
+  const justificativa = document.createElement('p');
+  justificativa.textContent = motivo;
+  backlog.replaceChildren(lista, justificativa);
+}
+
+cenario.addEventListener('change', mostrarPrioridades);
+mostrarPrioridades();
+
+const suporte = document.querySelector('#suporte');
+const acesso = document.querySelector('#acesso');
+
+suporte.addEventListener('click', () =&gt; {
+  acesso.textContent = 'Acesso restabelecido na simulação. O teste de cancelamento pode ser retomado.';
+  suporte.disabled = true;
+});
+
+});&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;header&gt;
+      &lt;p class=&quot;eyebrow&quot;&gt;BIBLIOTECA · SALA DE ESTUDO&lt;/p&gt;
+      &lt;h1&gt;Reservas da Biblioteca&lt;/h1&gt;
+      &lt;p&gt;Consulte ou reserve um horário da Sala 1.&lt;/p&gt;
+    &lt;/header&gt;
+    &lt;section aria-labelledby=&quot;consulta&quot;&gt;
+      &lt;h2 id=&quot;consulta&quot;&gt;Consultar horários&lt;/h2&gt;
+      &lt;form id=&quot;formulario&quot;&gt;
+        &lt;label for=&quot;horario&quot;&gt;Horário da Sala 1&lt;/label&gt;
+        &lt;select id=&quot;horario&quot;&gt;
+          &lt;option value=&quot;09:00&quot;&gt;9h&lt;/option&gt;
+          &lt;option value=&quot;10:00&quot;&gt;10h&lt;/option&gt;
+          &lt;option value=&quot;11:00&quot;&gt;11h&lt;/option&gt;
+        &lt;/select&gt;
+        &lt;p id=&quot;disponibilidade&quot; class=&quot;status-horario&quot;&gt;&lt;/p&gt;
+        &lt;div class=&quot;acoes&quot;&gt;&lt;button type=&quot;submit&quot; value=&quot;consultar&quot;&gt;Consultar&lt;/button&gt; &lt;button type=&quot;submit&quot; value=&quot;reservar&quot;&gt;Reservar&lt;/button&gt;&lt;/div&gt;
+      &lt;/form&gt;
+      &lt;p id=&quot;resultado&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+    &lt;/section&gt;
+    &lt;section aria-labelledby=&quot;minhas-reservas&quot;&gt;
+      &lt;h2 id=&quot;minhas-reservas&quot;&gt;Minhas reservas&lt;/h2&gt;
+      &lt;p&gt;Perfil de teste: Ana&lt;/p&gt;
+      &lt;ul id=&quot;lista-reservas&quot;&gt;&lt;/ul&gt;
+      &lt;p id=&quot;situacao-reserva&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+      &lt;button type=&quot;button&quot; class=&quot;secundario&quot; id=&quot;reiniciar&quot;&gt;Reiniciar demonstração&lt;/button&gt;
+    &lt;/section&gt;
+    &lt;dialog id=&quot;cancelamento&quot; aria-labelledby=&quot;titulo-cancelamento&quot;&gt;
+      &lt;form method=&quot;dialog&quot;&gt;
+        &lt;h2 id=&quot;titulo-cancelamento&quot;&gt;Cancelar reserva&lt;/h2&gt;
+        &lt;p id=&quot;pergunta&quot;&gt;&lt;/p&gt;
+        &lt;div class=&quot;acoes&quot;&gt;
+          &lt;button class=&quot;secundario&quot; value=&quot;voltar&quot; autofocus&gt;Voltar&lt;/button&gt;
+          &lt;button value=&quot;confirmar&quot;&gt;Confirmar&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/form&gt;
+    &lt;/dialog&gt;
+    &lt;section aria-labelledby=&quot;impedimento&quot;&gt;
+      &lt;h2 id=&quot;impedimento&quot;&gt;Ambiente de testes&lt;/h2&gt;
+      &lt;p id=&quot;acesso&quot; role=&quot;status&quot;&gt;Acesso bloqueado. A conta de teste aguarda liberação pelo suporte.&lt;/p&gt;
+      &lt;p&gt;Enquanto aguarda, confira o roteiro: cancelar a reserva da Sala 1 às 10h, consultar o horário e verificar se ficou livre.&lt;/p&gt;
+      &lt;button type=&quot;button&quot; id=&quot;suporte&quot;&gt;Simular liberação pelo suporte&lt;/button&gt;
+    &lt;/section&gt;
+    &lt;section aria-labelledby=&quot;prioridades&quot;&gt;
+      &lt;h2 id=&quot;prioridades&quot;&gt;Prioridades do produto&lt;/h2&gt;
+      &lt;label for=&quot;cenario&quot;&gt;Cenário avaliado&lt;/label&gt;
+      &lt;select id=&quot;cenario&quot;&gt;
+        &lt;option value=&quot;inicial&quot;&gt;Cinco estudantes esqueceram a reserva&lt;/option&gt;
+        &lt;option value=&quot;revisado&quot;&gt;Oito reservas ficaram sem uso&lt;/option&gt;
+      &lt;/select&gt;
+      &lt;div id=&quot;backlog&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe><iframe id="latestFrame" title="Versão final" hidden srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;pt-BR&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Biblioteca — atividades 06–12&lt;/title&gt;&lt;style&gt;* { box-sizing: border-box; }
+body { margin: 0; background: #f2f5f3; color: #182b25; font: 1rem/1.55 system-ui, sans-serif; }
+main { max-width: 47rem; margin: 0 auto; padding: 2.5rem 1rem; }
+header { background: #173d31; color: white; padding: clamp(1.2rem, 5vw, 2.4rem); border-radius: 1rem; }
+header p { margin: 0; }
+.eyebrow { font-size: .76rem; letter-spacing: .12em; font-weight: 700; }
+h1 { font-size: clamp(1.65rem, 5vw, 2.5rem); line-height: 1.12; margin: .6rem 0; }
+h2 { font-size: 1.25rem; margin: 0 0 .8rem; }
+section { background: white; border: 1px solid #d2dfd8; padding: 1.25rem; margin-top: 1rem; border-radius: .85rem; }
+label { display: block; font-weight: 650; margin-bottom: .3rem; }
+select, button { font: inherit; border-radius: .45rem; min-height: 2.65rem; padding: .35rem .7rem; }
+select { border: 1px solid #82988d; width: 100%; max-width: 24rem; background: white; color: inherit; }
+button { background: #176048; color: white; border: 1px solid #176048; cursor: pointer; }
+button:hover { background: #104c38; }
+button:focus-visible, select:focus-visible { outline: 3px solid #a04b00; outline-offset: 3px; }
+.acoes { display: flex; gap: .65rem; flex-wrap: wrap; margin-top: .85rem; }
+#resultado { min-height: 1.55em; margin: .75rem 0 0; font-weight: 650; }
+.status-horario { margin: .6rem 0 0; }
+#lista-reservas { display: grid; gap: .65rem; list-style: none; padding: 0; }
+#lista-reservas li { display: flex; align-items: center; justify-content: space-between; gap: .65rem; }
+.secundario { color: #173d31; background: white; border-color: #82988d; }
+.secundario:hover { background: #eaf3ee; }
+button:disabled { cursor: default; opacity: .65; }
+dialog { width: min(28rem, 92vw); border: 1px solid #82988d; border-radius: .85rem; padding: 1.25rem; color: inherit; }
+dialog::backdrop { background: #182b2580; }
+&lt;/style&gt;&lt;main&gt;&lt;h1&gt;Reservas da Biblioteca — versão final&lt;/h1&gt;&lt;p&gt;Simulação acadêmica • Sala 1 • Versão anterior disponível no seletor acima&lt;/p&gt;&lt;section&gt;&lt;label&gt;Perfil &lt;select id=&quot;user&quot;&gt;&lt;option&gt;Ana&lt;/option&gt;&lt;option&gt;Bruno&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Data &lt;select id=&quot;date&quot;&gt;&lt;option&gt;10/11&lt;/option&gt;&lt;option&gt;12/11&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Filtro &lt;select id=&quot;filter&quot;&gt;&lt;option value=&quot;all&quot;&gt;Todos&lt;/option&gt;&lt;option value=&quot;free&quot;&gt;Somente livres&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;h2&gt;Consultar horários&lt;/h2&gt;&lt;div id=&quot;slots&quot;&gt;&lt;/div&gt;&lt;/section&gt;&lt;section&gt;&lt;h2&gt;Minhas reservas&lt;/h2&gt;&lt;div id=&quot;mine&quot;&gt;&lt;/div&gt;&lt;p id=&quot;msg&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/section&gt;&lt;section&gt;&lt;h2&gt;Relógio simulado e lembretes&lt;/h2&gt;&lt;label&gt;Hora &lt;input id=&quot;clock&quot; type=&quot;time&quot; value=&quot;08:50&quot;&gt;&lt;/label&gt;&lt;button id=&quot;advance&quot;&gt;Avançar relógio&lt;/button&gt;&lt;p&gt;Notificações locais, sem envio externo.&lt;/p&gt;&lt;ol id=&quot;notices&quot;&gt;&lt;/ol&gt;&lt;button id=&quot;reset&quot;&gt;Reiniciar cenário Ana&lt;/button&gt; &lt;button id=&quot;bruno&quot;&gt;Cenário Bruno 10h&lt;/button&gt; &lt;button id=&quot;limit&quot;&gt;Cenário Bruno 12h (limites)&lt;/button&gt;&lt;/section&gt;&lt;/main&gt;&lt;script defer&gt;window.addEventListener('DOMContentLoaded',()=&gt;{const $=id=&gt;document.getElementById(id), hours=['10:00','11:00','12:00','14:00'];let bookings=[],sent=new Set(),logs=[],now=530;const mins=t=&gt;Number(t.slice(0,2))*60+Number(t.slice(3));const slots=d=&gt;d==='12/11'?['10:00','11:00','14:00']:bookings.some(b=&gt;b.date==='10/11'&amp;&amp;b.hour==='12:00')?hours:['10:00','11:00','14:00'];const occupied=(d,h)=&gt;bookings.some(b=&gt;b.date===d&amp;&amp;b.hour===h);function notify(b){if(sent.has(b.id))return;sent.add(b.id);logs.push('Sala 1 · '+b.date+' · '+b.hour+' — envio às '+String(Math.floor(now/60)).padStart(2,'0')+':'+String(now%60).padStart(2,'0'));}function tick(t){if(t&lt;now){$('msg').textContent='Não é possível voltar o relógio; reinicie o cenário.';return false}const previous=now;for(const b of bookings){const due=mins(b.hour)-30;if(b.date===$('date').value&amp;&amp;due&gt;=previous&amp;&amp;due&lt;=t&amp;&amp;!sent.has(b.id)){now=due;notify(b)}}now=t;return true}function reset(mode){sent=new Set();logs=[];now=530;$('clock').value='08:50';$('date').value='10/11';$('filter').value='all';$('user').value=mode==='ana'?'Ana':'Bruno';bookings=[{id:1,date:'10/11',hour:mode==='limit'?'12:00':'10:00',user:$('user').value},{id:2,date:'10/11',hour:'14:00',user:'Outro'},...['10:00','11:00','14:00'].map((hour,i)=&gt;({id:i+3,date:'12/11',hour,user:i===0?'Ana':'Outro'}))];$('msg').textContent='Cenário reiniciado.';render()}let next=10;function render(){let d=$('date').value,u=$('user').value;let visible=slots(d).filter(h=&gt;$('filter').value==='all'||!occupied(d,h));$('slots').replaceChildren();if(!visible.length)$('slots').textContent='Nenhum horário livre.';for(const h of visible){let p=document.createElement('p'),b=document.createElement('button');p.textContent=h+' — '+(occupied(d,h)?'Ocupado':'Livre')+' ';b.textContent='Reservar';b.onclick=()=&gt;{if(occupied(d,h)){$('msg').textContent='Horário ocupado.';return}bookings.push({id:next++,date:d,hour:h,user:u});$('msg').textContent='Reserva confirmada: Sala 1 · '+d+' · '+h;render()};p.append(b);$('slots').append(p)}$('mine').replaceChildren();for(const b of bookings.filter(b=&gt;b.user===u)){let p=document.createElement('p'),sel=document.createElement('select'),move=document.createElement('button'),cancel=document.createElement('button');p.textContent='Sala 1 · '+b.date+' · '+b.hour+' ';for(const h of slots(b.date)){let o=new Option(h,h);sel.add(o)}move.textContent='Reagendar';move.onclick=()=&gt;{let h=sel.value;if(occupied(b.date,h)){ $('msg').textContent='Destino ocupado; reserva original preservada.';return}if(b.date===$('date').value&amp;&amp;mins(h)&lt;=now){$('msg').textContent='Horário já iniciado.';return}b.hour=h;if(b.date===$('date').value&amp;&amp;mins(h)-now&lt;=30)notify(b);$('msg').textContent='Reserva alterada: Sala 1 · '+b.date+' · '+h;render()};cancel.textContent='Cancelar';cancel.onclick=()=&gt;{if(confirm('Cancelar reserva?')){bookings=bookings.filter(x=&gt;x.id!==b.id);$('msg').textContent='Reserva cancelada.';render()}};p.append(sel,move,cancel);$('mine').append(p)}$('notices').replaceChildren(...logs.map(l=&gt;{let li=document.createElement('li');li.textContent=l;return li}))}for(const id of ['user','date','filter'])$(id).onchange=render;$('advance').onclick=()=&gt;{if(tick(mins($('clock').value)))render()};$('reset').onclick=()=&gt;reset('ana');$('bruno').onclick=()=&gt;reset('bruno');$('limit').onclick=()=&gt;reset('limit');reset('ana');
+});&lt;/script&gt;&lt;/html&gt;"></iframe><script>const initial=document.getElementById('initial'),latest=document.getElementById('latest');function show(final){initial.setAttribute('aria-pressed',String(!final));latest.setAttribute('aria-pressed',String(final));document.getElementById('initialFrame').hidden=final;document.getElementById('latestFrame').hidden=!final}initial.onclick=()=>show(false);latest.onclick=()=>show(true);</script></body></html>
